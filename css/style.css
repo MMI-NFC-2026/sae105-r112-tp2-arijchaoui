@@ -1,1 +1,46 @@
-/* code css à faire */
+.menu {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+html:has(.menu:popover-open) {
+  overflow: hidden;
+}
+.burger {
+  cursor: pointer;
+}
+.menu {
+/* fais une transition de 400ms */
+  transition: 400ms allow-discrete;
+  opacity: 0;
+}
+/* test si le popover est ouvert */
+.menu:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+  }
+}
+
+@starting-style {
+  .menu:popover-open .burger--close {
+    transform: none;
+  }
+}
+
+.menu:popover-open .burger--close {
+  transform: rotate(90deg);
+  transition: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu .burger--close {
+    transition: none;
+  }
+}
+
+
